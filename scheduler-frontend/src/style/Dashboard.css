@@ -1,26 +1,56 @@
-/* Chatbot modal overlay */
+/* Welcome section */
+.dashboard-welcome {
+  padding: 40px 32px 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Floating chatbot button */
+.chatbot-fab {
+  position: fixed !important;
+  bottom: 28px;
+  right: 28px;
+  z-index: 1200;
+  box-shadow: 0 4px 16px rgba(25, 118, 210, 0.4) !important;
+}
+
+/* Chatbot panel — bottom-right slide-in */
+.chatbot-panel {
+  position: fixed;
+  bottom: 90px;
+  right: 28px;
+  width: 400px;
+  max-width: calc(100vw - 40px);
+  z-index: 1100;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Legacy modal (kept for compatibility) */
 .chatbot-modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000; /* Ensure it appears above other content */
-  }
-  
-  /* Chatbot card styling */
-  .chatbot-card {
-    width: 400px; /* Adjust width as needed */
-    max-width: 90%; /* Ensure it doesn't overflow on small screens */
-    padding: 20px;
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.chatbot-card {
+  width: 420px;
+  max-width: 90%;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+}

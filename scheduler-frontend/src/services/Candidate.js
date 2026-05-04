@@ -1,55 +1,25 @@
-import api from './Api';
+import Api from './Api';
 
 const CandidateService = {
-  // Register a new candidate
-  register: async (candidateData) => {
-    try {
-      const response = await api.post('/candidates', candidateData);
-      return response.data;
-    } catch (error) {
-      throw error.response ? error.response.data : error.message;
-    }
+  register: async (data) => {
+    const res = await Api.post('/auth/register', { ...data, role: 'candidate' });
+    return res.data;
   },
 
-  // Login a candidate
   login: async (email, password) => {
-    try {
-      const response = await api.post('/candidates/login', { email, password });
-      return response.data;
-    } catch (error) {
-      throw error.response ? error.response.data : error.message;
-    }
+    const res = await Api.post('/auth/login', { email, password });
+    return res.data;
   },
 
-  // Get candidate details by ID
-  getCandidateById: async (id) => {
-    try {
-      const response = await api.get(`/candidates/${id}`);
-      return response.data;
-    } catch (error) {
-      throw error.response ? error.response.data : error.message;
-    }
-  },
-
-  // Delete a candidate by ID
-  deleteCandidate: async (id) => {
-    try {
-      const response = await api.delete(`/candidates/${id}`);
-      return response.data;
-    } catch (error) {
-      throw error.response ? error.response.data : error.message;
-    }
+  getMe: async () => {
+    const res = await Api.get('/auth/me');
+    return res.data;
   },
 
   getSchedulesForCandidate: async (email) => {
-    try {
-      const response = await api.get('/schedules/candidate', { params: { email } });
-      return response.data;
-    } catch (error) {
-      throw error.response ? error.response.data : error.message;
-    }
+    const res = await Api.get('/interviews/candidate', { params: { email } });
+    return res.data.data || [];
   },
-
 };
 
 export default CandidateService;

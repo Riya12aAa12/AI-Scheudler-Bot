@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AppBar, Toolbar, Typography, Button, IconButton, Drawer, List, ListItem, ListItemText, Paper } from '@mui/material';
+import { AppBar, Toolbar, Typography, Button, Paper, Fab, Tooltip } from '@mui/material';
+import ChatIcon from '@mui/icons-material/Chat';
+import CloseIcon from '@mui/icons-material/Close';
 import Chatbot from './Chatbot';
 import '../style/Dashboard.css';
 
@@ -17,17 +19,14 @@ const Dashboard = () => {
 
   return (
     <div>
-      {/* AppBar with direct navigation options */}
+      {/* AppBar */}
       <AppBar position="static">
         <Toolbar>
           <Typography variant="h6" style={{ flexGrow: 1 }}>
-            Schedular
+            AI Interview Scheduler
           </Typography>
-          <Button color="inherit" onClick={() => navigate('/dashboard/calendar')}>
-            Calendar
-          </Button>
           <Button color="inherit" onClick={() => navigate('/dashboard/meetings')}>
-            Upcoming Meetings
+            My Interviews
           </Button>
           <Button color="inherit" onClick={handleLogout}>
             Logout
@@ -35,27 +34,31 @@ const Dashboard = () => {
         </Toolbar>
       </AppBar>
 
-      {/* Chatbot button */}
-      <div style={{ position: 'fixed', bottom: '20px', right: '20px' }}>
-        <Button variant="contained" color="primary" onClick={() => setChatbotOpen(!chatbotOpen)}>
-          Chatbot
-        </Button>
+      {/* Welcome section */}
+      <div className="dashboard-welcome">
+        <Typography variant="h5">
+          Welcome{candidate?.name ? `, ${candidate.name}` : ''}! 👋
+        </Typography>
+        <Typography variant="body1" color="textSecondary" style={{ marginTop: 8 }}>
+          Use the chatbot to schedule, reschedule, or cancel your interview.
+        </Typography>
       </div>
 
-      {/* Chatbot modal */}
+      {/* Floating chatbot button */}
+      <Tooltip title={chatbotOpen ? 'Close Chatbot' : 'Open Interview Scheduler'} placement="left">
+        <Fab
+          color="primary"
+          onClick={() => setChatbotOpen(!chatbotOpen)}
+          className="chatbot-fab"
+        >
+          {chatbotOpen ? <CloseIcon /> : <ChatIcon />}
+        </Fab>
+      </Tooltip>
+
+      {/* Chatbot panel — slides in from bottom-right */}
       {chatbotOpen && (
-        <div className="chatbot-modal">
-          <Paper elevation={3} className="chatbot-card">
-            <Chatbot />
-            <Button
-              variant="contained"
-              color="secondary"
-              onClick={() => setChatbotOpen(false)}
-              style={{ marginTop: '10px' }}
-            >
-              Close
-            </Button>
-          </Paper>
+        <div className="chatbot-panel">
+          <Chatbot />
         </div>
       )}
     </div>

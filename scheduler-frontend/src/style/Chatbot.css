@@ -1,56 +1,153 @@
-/* Chatbot container */
+/* ── Container ─────────────────────────────────────────────────────────────── */
 .chatbot-container {
-    display: flex;
-    flex-direction: column;
-    height: 60vh; /* Full height of the page */
-    padding: 20px;
-    background-color: #f5f5f5; /* Light gray background */
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
-  }
-  
-  /* Chatbot title */
-  .chatbot-title {
-    margin-bottom: 20px;
-    text-align: center;
-    font-weight: bold;
-  }
-  
-  /* Chatbot messages area */
-  .chatbot-messages {
-    flex: 1; /* Take up remaining space */
-    overflow-y: auto; /* Enable scrolling for long messages */
-    margin-bottom: 20px;
-    padding: 10px;
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1); /* Inner shadow */
-  }
-  
-  /* Response text styling */
-  .response-text {
-    margin-bottom: 10px;
-    padding: 10px;
-    background-color: #e3f2fd; /* Light blue background */
-    border-radius: 8px;
-  }
-  
-  /* Chatbot input container */
-  .chatbot-input-container {
-    display: flex;
-    gap: 10px; /* Add gap between input and button */
-    align-items: center;
-  }
-  
-  /* Chatbot input field */
-  .chatbot-input {
-    flex: 1; /* Take up remaining space */
-    background-color: white;
-    border-radius: 8px;
-  }
-  
-  /* Send button */
-  .send-button {
-    padding: 10px 20px;
-    border-radius: 8px;
-  }
+  display: flex;
+  flex-direction: column;
+  height: 65vh;
+  min-height: 420px;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+}
+
+/* ── Header ────────────────────────────────────────────────────────────────── */
+.chatbot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #1565c0, #1976d2);
+  color: white;
+}
+
+.chatbot-header-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chatbot-avatar {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.chatbot-title {
+  color: white !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+.chatbot-subtitle {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-size: 0.75rem !important;
+}
+
+.chatbot-header .MuiIconButton-root {
+  color: white;
+}
+
+/* ── Messages area ─────────────────────────────────────────────────────────── */
+.chatbot-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f8f9fa;
+}
+
+.chatbot-messages::-webkit-scrollbar {
+  width: 4px;
+}
+.chatbot-messages::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+/* ── Bubble wrapper ────────────────────────────────────────────────────────── */
+.chat-bubble-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.chat-bubble-wrapper.user {
+  flex-direction: row-reverse;
+}
+
+.bot-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  margin-bottom: 2px;
+}
+
+/* ── Bubbles ───────────────────────────────────────────────────────────────── */
+.chat-bubble {
+  max-width: 78%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.chat-bubble.bot {
+  background: #ffffff;
+  color: #1a1a2e;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.chat-bubble.user {
+  background: #1976d2;
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+/* ── Typing indicator ──────────────────────────────────────────────────────── */
+.chat-bubble.typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 16px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #aaa;
+  border-radius: 50%;
+  animation: bounce 1.2s infinite;
+}
+
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+}
+
+/* ── Input area ────────────────────────────────────────────────────────────── */
+.chatbot-input-container {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: white;
+  border-top: 1px solid #e0e0e0;
+  align-items: center;
+}
+
+.chatbot-input .MuiOutlinedInput-root {
+  border-radius: 24px;
+  font-size: 0.9rem;
+}
+
+.send-button {
+  border-radius: 24px !important;
+  padding: 8px 18px !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
